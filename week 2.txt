@@ -1,0 +1,16 @@
+# Week 2 — Build a Map (SLAM Toolbox)
+
+## Summary
+- **Stack:** ROS 2 Lyrical (`lyrical`), Ubuntu 26.04 (WSL), Cyclone DDS, Gazebo Sim (`turtlebot3_world`), TurtleBot3 Burger.
+- **Mapping:** Ran `slam_toolbox` (`online_async_launch.py`, `use_sim_time:=true`) and saved both slow and fast exploration passes via `map_saver_cli`.
+- **Saved Maps:**
+  - `map_slow.pgm` & `map_slow.yaml` (80 x 103 @ 0.05 m/pix)
+  - `map_fast.pgm` & `map_fast.yaml` (80 x 103 @ 0.05 m/pix)
+
+## Scans + Odometry into an Occupancy Grid
+- Wheel odometry (`/odom`) provides short-term motion estimates, while 2D LiDAR (`/scan`) matches walls and pillars to correct drift.
+- `slam_toolbox` optimizes pose graphs and applies loop closure to build the occupancy grid (`free` / `occupied` / `unknown`).
+
+## Slow vs. Fast Drive Comparison
+- Both passes produced the same `80 x 103` grid dimensions at `0.05 m/pix`.
+- Slower driving gives cleaner scan overlap and sharper edges; faster driving increases odometry slip and potential motion blur before loop closure.
